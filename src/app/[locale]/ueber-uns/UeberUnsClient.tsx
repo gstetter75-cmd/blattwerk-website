@@ -34,13 +34,6 @@ export function UeberUnsClient({ isDE }: Props) {
 
   const growingCouncil = [
     {
-      role: isDE ? 'Anbauleitung' : 'Head of Cultivation',
-      name: 'Florian K.',
-      text: isDE
-        ? 'Planung und Überwachung des gemeinschaftlichen Anbaus'
-        : 'Planning and supervision of communal cultivation',
-    },
-    {
       role: isDE ? 'Qualitätssicherung' : 'Quality Assurance',
       name: 'Jonas Müller',
       text: isDE
