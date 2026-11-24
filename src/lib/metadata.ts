@@ -7,6 +7,16 @@ interface PageMeta {
   readonly noIndex?: boolean;
 }
 
+/**
+ * Truncates text at a word boundary for use in <meta description>.
+ * Prevents mid-word or mid-sentence cuts in SERP snippets.
+ */
+export function truncateMeta(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.lastIndexOf(' ', max);
+  return (cut > max * 0.7 ? text.slice(0, cut) : text.slice(0, max)) + '…';
+}
+
 export function createAlternates(locale: string, path: string) {
   const altLocale = locale === 'de' ? 'en' : 'de';
   const fullPath = path ? `/${path}` : '';

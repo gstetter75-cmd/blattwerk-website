@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { strains, getStrainBySlug, typeConfig } from '@/data/strains';
 import { StrainDetail } from '@/components/strains/StrainDetail';
 import { BreadcrumbSchema, AggregateRatingSchema } from '@/lib/schema';
-import { createAlternates } from '@/lib/metadata';
+import { createAlternates, truncateMeta } from '@/lib/metadata';
 import { formatNumber, formatPercent } from '@/data/strains/labels';
 
 // The root layout's title template appends " | BlattWerk e.V." to page titles.
@@ -64,14 +64,18 @@ export async function generateMetadata({ params }: PageProps) {
   const strain = getStrainBySlug(slug);
   if (!strain) return {};
 
-  const description = (isDE ? strain.description_de : strain.description_en).slice(0, 160);
-  const dbLabel = isDE ? 'Sortendatenbank' : 'Strain Database';
-  const title = `${strain.name} – ${dbLabel}`;
+  const lang = isDE ? 'de' : 'en';
+  const thcPct = formatPercent(strain.cannabinoids.thc, lang);
+  const typeLabel = strain.type === 'indica' ? 'Indica' : strain.type === 'sativa' ? 'Sativa' : 'Hybrid';
+  const title = isDE
+    ? `${strain.name} – THC ${thcPct}, ${typeLabel}-Sorte & Wirkung`
+    : `${strain.name} – THC ${thcPct}, ${typeLabel} Strain & Effects`;
+  const description = truncateMeta(isDE ? strain.description_de : strain.description_en);
 
   return {
     title,
     description,
-    keywords: [strain.name, strain.type, 'Cannabis', 'BlattWerk', dbLabel],
+    keywords: [strain.name, strain.type, 'Cannabis', 'BlattWerk', isDE ? 'Sortendatenbank' : 'Strain Database'],
     openGraph: {
       // The title template does not apply to Open Graph, so add the brand here
       title: `${title}${BRAND_SUFFIX}`,

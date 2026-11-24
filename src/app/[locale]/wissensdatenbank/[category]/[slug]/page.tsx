@@ -7,7 +7,7 @@ import { ArrowLeft, Clock, Calendar, Tag, AlertTriangle, BookOpen, User } from '
 import { allArticles, getArticleBySlug, getCategoryByKey } from '@/data/knowledge';
 import { ArticleSchema, BreadcrumbSchema } from '@/lib/schema';
 import { renderMarkdown } from '@/lib/markdown';
-import { createAlternates } from '@/lib/metadata';
+import { createAlternates, truncateMeta } from '@/lib/metadata';
 
 const CATEGORY_OG_IMAGE: Record<string, string> = {
   legal: '/images/cannabis-leaf-dark.jpg',
@@ -41,7 +41,7 @@ export async function generateMetadata({
   if (!article || !category) return {};
 
   const title = isDE ? article.title_de : article.title_en;
-  const description = (isDE ? article.summary_de : article.summary_en).slice(0, 160);
+  const description = truncateMeta(isDE ? article.summary_de : article.summary_en);
   const categoryLabel = isDE ? category.label_de : category.label_en;
 
   const ogImage = CATEGORY_OG_IMAGE[categoryKey] ?? '/images/og-image.png';
