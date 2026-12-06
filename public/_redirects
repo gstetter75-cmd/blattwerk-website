@@ -48,5 +48,27 @@
 /datenschutz/                       /de/datenschutz/  301
 /datenschutz                        /de/datenschutz/  301
 
+# Section pages without locale prefix → German version (Google reported these as 404)
+/blog/*                             /de/blog/:splat              301
+/blog                               /de/blog/                    301
+/events/*                           /de/events/:splat            301
+/events                             /de/events/                  301
+/mitgliedschaft/*                   /de/mitgliedschaft/:splat    301
+/mitgliedschaft                     /de/mitgliedschaft/          301
+/suchtpraevention/*                 /de/suchtpraevention/:splat  301
+/suchtpraevention                   /de/suchtpraevention/        301
+/wissensdatenbank/*                 /de/wissensdatenbank/:splat  301
+/wissensdatenbank                   /de/wissensdatenbank/        301
+/csc-gruendung/*                    /de/csc-gruendung/:splat     301
+/csc-gruendung                      /de/csc-gruendung/           301
+/ueber-uns/*                        /de/ueber-uns/:splat         301
+/ueber-uns                          /de/ueber-uns/               301
+
+# Old or mistyped article URLs Google still knows
+/de/wissensdatenbank/blog/*         /de/blog/:splat              301
+/en/wissensdatenbank/blog/*         /en/blog/:splat              301
+/en/blog/indoor-anbau-erste-wochen/ /en/blog/                    301
+/en/blog/indoor-anbau-erste-wochen  /en/blog/                    301
+
 # www → non-www (if not handled at DNS/Netlify level)
 https://www.blattwerk.dev/*         https://blattwerk.dev/:splat    301!
